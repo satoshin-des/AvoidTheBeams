@@ -9,7 +9,7 @@
 #const dr pr / 2 + br
 #const wtime 16
 #const npnt 25
-#const maxb 64
+#const maxb 32
 #const plctime 1.0 / 60.0
 
 title "Avoid the Beams"
