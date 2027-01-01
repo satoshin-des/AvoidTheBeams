@@ -8,7 +8,7 @@
 #const br 15
 #const dr pr / 2 + br
 #const wtime 16
-#const npnt 25
+#const npnt 100
 #const maxb 32
 #const plctime 1.0 / 60.0
 
@@ -18,6 +18,11 @@ screen 0, w, h
 ddim beam, maxb, npnt + npnt
 ddim bv, maxb, npnt + npnt
 dim idx, maxb
+
+// load image of circle
+celload "data/circle.png", 1
+celdiv 1, 32, 32, 16, 16
+bscale = double(br) / 16.0
 
 randomize
 
@@ -67,8 +72,8 @@ randomize
 		repeat npnt
 			beam.ocnt.cnt = double(hw)
 			beam.ocnt.(cnt + npnt) = double(hh)
-			bv.ocnt.cnt = cos(agl) * 10.0
-			bv.ocnt.(cnt + npnt) = sin(agl) * 10.0
+			bv.ocnt.cnt = cos(agl) * 5.0
+			bv.ocnt.(cnt + npnt) = sin(agl) * 5.0
 		loop
 	loop
 	goto *MainGame
@@ -103,7 +108,9 @@ randomize
 	color 0, 0, 0
 	boxf 0
 
-	color 255, 200, 200
+	gmode 2
+
+	gmulcolor 255, 200, 200
 	repeat maxb
 		if cnt < bidx {
 			idx.cnt += 1
@@ -139,9 +146,11 @@ randomize
 				}
 
 				// Draw beam
-				bx = cnt
-				by = cnt + npnt
-				circle beam.ocnt.bx - br, beam.ocnt.by - br, beam.ocnt.bx + br, beam.ocnt.by + br
+				pos beam.ocnt.bx, beam.ocnt.by
+				celput 1, 0, bscale, bscale
+				//bx = cnt
+				//by = cnt + npnt
+				//circle beam.ocnt.bx - br, beam.ocnt.by - br, beam.ocnt.bx + br, beam.ocnt.by + br
 			loop
 		}
 	loop
@@ -208,5 +217,5 @@ randomize
 	goto *Result
 
 *ShareResult
-	exec strf("https://twitter.com/intent/tweet?text=Avoid the Beams‚Å%d•b‘Ï‚¦‚ç‚ê‚½I&hashtags=hsp3,avoid_the_beams", restime), 16
+	exec strf("https://twitter.com/intent/tweet?text=Avoid the Beams‚Å%d•b‘Ï‚¦‚ç‚ê‚½I%%0A%%23hsp3 %%23avoid_the_beams%%0Ahttps://satoshin-des.github.io/AvoidTheBeams/", restime), 16
 	return
