@@ -1,5 +1,7 @@
 hsptmp
-hsptmp.*
-*.exe
 obj
-
+packfile
+*.ax
+*.dpm
+*.exe
+*.i
