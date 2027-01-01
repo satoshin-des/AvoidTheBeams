@@ -7,8 +7,8 @@
 #const pr 10
 #const br 15
 #const dr pr / 2 + br
-#const wtime 16.666666666666666666666
-#const npnt 100
+#const wtime 16
+#const npnt 25
 #const maxb 64
 #const plctime 1.0 / 60.0
 
@@ -67,8 +67,8 @@ randomize
 		repeat npnt
 			beam.ocnt.cnt = double(hw)
 			beam.ocnt.(cnt + npnt) = double(hh)
-			bv.ocnt.cnt = cos(agl) * 5.0
-			bv.ocnt.(cnt + npnt) = sin(agl) * 5.0
+			bv.ocnt.cnt = cos(agl) * 10.0
+			bv.ocnt.(cnt + npnt) = sin(agl) * 10.0
 		loop
 	loop
 	goto *MainGame
@@ -155,9 +155,8 @@ randomize
 	color 255, 255, 255
 	pos 0, 0
 	mes strf("%dïbåoâﬂ", restime)
-	
-	await wtime
 	redraw 1
+	await wtime
 	goto *MainGame
 
 *Result
