@@ -197,7 +197,7 @@ Module.expectedDataFileDownloads++;
     }
     var PACKAGE_NAME = 'script.data';
     var REMOTE_PACKAGE_NAME = (Module['filePackagePrefixURL'] || '') + 'script.data';
-    var REMOTE_PACKAGE_SIZE = 3463;
+    var REMOTE_PACKAGE_SIZE = 3774;
     var PACKAGE_UUID = '51f84d03-0c74-4552-ac13-924e79e76977';
   
     function fetchRemotePackage(packageName, packageSize, callback, errback) {
@@ -298,7 +298,8 @@ function assert(check, msg) {
       },
     };
 
-      new DataRequest(0, 3463, 0, 0).open('GET', 'script.ax');
+      new DataRequest(0, 3530, 0, 0).open('GET', 'script.ax');
+      new DataRequest(3530, 3774, 0, 0).open('GET', 'circle.png');
 
 
     function processPackageData(arrayBuffer) {
@@ -313,6 +314,7 @@ function assert(check, msg) {
       DataRequest.prototype.byteArray = Module['HEAPU8'].subarray(ptr, ptr+byteArray.length);
 
           DataRequest.prototype.requests["script.ax"].onload();
+          DataRequest.prototype.requests["circle.png"].onload();
 
           Module['removeRunDependency']('datafile_script.data');
 
