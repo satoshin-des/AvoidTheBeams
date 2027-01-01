@@ -20,7 +20,7 @@ ddim bv, maxb, npnt + npnt
 dim idx, maxb
 
 // load image of circle
-celload "data/circle.png", 1
+celload "circle.png", 1
 celdiv 1, 32, 32, 16, 16
 bscale = double(br) / 16.0
 
