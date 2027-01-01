@@ -1,0 +1,204 @@
+#include "hsp3dish.as"
+
+#const w 800
+#const h 600
+#const hw 400
+#const hh 300
+#const pr 10
+#const br 15
+#const dr pr / 2 + br
+#const wtime 16.666666666666666666666
+#const npnt 100
+#const maxb 64
+#const plctime 1.0 / 60.0
+
+title "Avoid the Beams"
+screen 0, w, h
+
+ddim beam, maxb, npnt + npnt
+ddim bv, maxb, npnt + npnt
+dim idx, maxb
+
+randomize
+
+*TitleScreen
+	redraw 0
+	color 0, 0, 0
+	boxf 0
+
+	// Title
+	color 255, 255, 255
+	pos 0, 0
+	font "", 40
+	mes "Avoid the Beams"
+	
+	// Start Button
+	if hw - 80 < mousex & mousex < hw + 80 & hh < mousey & mousey < hh + 50 {
+		color 200, 200, 255
+		onclick goto *InitParams
+	} else {
+		color 255, 255, 255
+	}
+	boxf hw - 80, hh, hw + 80, hh + 50
+	font "", 35
+	color 0, 0, 0
+	pos hw - strlen("Start") * 8.75, hh + 10
+	mes "Start"
+	
+	await wtime
+	redraw 1
+	goto *TitleScreen
+
+*InitParams
+	onclick 0
+	px = hw
+	py = hh
+	idx = 0
+	bidx = 0
+	fcnt = 0.0
+	restime = 0
+	repeat maxb
+		agl = double(rnd(200)) / 100.0 * M_PI
+		idx.cnt = 0
+		ocnt = cnt
+		repeat npnt
+			beam.ocnt.cnt = double(hw)
+			beam.ocnt.(cnt + npnt) = double(hh)
+			bv.ocnt.cnt = cos(agl) * 5.0
+			bv.ocnt.(cnt + npnt) = sin(agl) * 5.0
+		loop
+	loop
+	goto *MainGame
+
+*MainGame
+	px = mousex
+	py = mousey
+	if px < 0 {
+		px = 0
+	}
+	else: if px > w {
+		px = w
+	}
+	if py < 0 {
+		py = 0
+	}
+	else: if py > h {
+		py = h
+	}
+
+	fcnt += plctime
+	if fcnt > 1.0 {
+		restime += 1
+		bidx += 1
+		if bidx > maxb {
+			bidx = maxb
+		}
+		fcnt = 0.0
+	}
+
+	redraw 0
+	color 0, 0, 0
+	boxf 0
+
+	color 255, 200, 200
+	repeat maxb
+		if cnt < bidx {
+			idx.cnt += 1
+			if idx.cnt > npnt {
+				idx.cnt = npnt
+			}
+			
+			ocnt = cnt
+			repeat npnt
+				if cnt < idx.ocnt {
+					bx = cnt
+					by = cnt + npnt
+					beam.ocnt.bx += bv.ocnt.bx
+					beam.ocnt.by += bv.ocnt.by
+
+					if beam.ocnt.bx > w {
+						bv.ocnt.bx *= -1.0
+					}
+					if beam.ocnt.by > h {
+						bv.ocnt.by *= -1.0
+					}
+					if beam.ocnt.bx < 0 {
+						bv.ocnt.bx *= -1.0
+					}
+					if beam.ocnt.by < 0 {
+						bv.ocnt.by *= -1.0
+					}
+				}
+				dx = beam.ocnt.bx - px
+				dy = beam.ocnt.by - py
+				if dx * dx + dy * dy < dr * dr {
+					goto *Result
+				}
+
+				// Draw beam
+				bx = cnt
+				by = cnt + npnt
+				circle beam.ocnt.bx - br, beam.ocnt.by - br, beam.ocnt.bx + br, beam.ocnt.by + br
+			loop
+		}
+	loop
+	
+	// Draw player
+	pos px, py
+	color 255, 255, 255
+	circle px - pr, py - pr, px + pr, py + pr
+
+	font "", 30
+	color 255, 255, 255
+	pos 0, 0
+	mes strf("%d•bŒo‰ß", restime)
+	
+	await wtime
+	redraw 1
+	goto *MainGame
+
+*Result
+	redraw 0
+	color 0, 0, 0
+	boxf 0
+	
+	// Label
+	color 255, 255, 255
+	pos 0, 0
+	font "", 40
+	mes "Result"
+	mes strf("%d•b‘Ï‚¦‚ç‚ê‚½I", restime)
+
+	// Restart Button
+	if hw - 80 < mousex & mousex < hw + 80 & hh < mousey & mousey < hh + 50 {
+		color 200, 200, 255
+		onclick goto *InitParams
+	} else {
+		color 255, 255, 255
+	}
+	boxf hw - 80, hh, hw + 80, hh + 50
+	font "", 35
+	color 0, 0, 0
+	pos hw - strlen("Restart") * 8.75, hh + 10
+	mes "Restart"
+
+	// Share Button
+	if hw - 80 < mousex & mousex < hw + 80 & hh + 80 < mousey & mousey < hh + 130 {
+		color 200, 200, 255
+		onclick gosub *ShareResult
+	} else {
+		color 255, 255, 255
+	}
+	boxf hw - 80, hh + 80, hw + 80, hh + 130
+	font "", 35
+	color 0, 0, 0
+	pos hw - strlen("Share") * 8.75, hh + 90
+	mes "Share"
+	
+	await wtime
+	redraw 1
+	goto *Result
+
+*ShareResult
+	exec strf("https://twitter.com/intent/tweet?text=Avoid the Beams‚Å%d•b‘Ï‚¦‚ç‚ê‚½I&hashtags=hsp3,avoid_the_beams", restime), 16
+	return
