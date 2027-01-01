@@ -148,9 +148,6 @@ randomize
 				// Draw beam
 				pos beam.ocnt.bx, beam.ocnt.by
 				celput 1, 0, bscale, bscale
-				//bx = cnt
-				//by = cnt + npnt
-				//circle beam.ocnt.bx - br, beam.ocnt.by - br, beam.ocnt.bx + br, beam.ocnt.by + br
 			loop
 		}
 	loop
