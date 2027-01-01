@@ -22,6 +22,8 @@ dim idx, maxb
 randomize
 
 *TitleScreen
+	stick key
+	
 	redraw 0
 	color 0, 0, 0
 	boxf 0
@@ -35,7 +37,9 @@ randomize
 	// Start Button
 	if hw - 80 < mousex & mousex < hw + 80 & hh < mousey & mousey < hh + 50 {
 		color 200, 200, 255
-		onclick goto *InitParams
+		if key & 256 {
+			goto *InitParams
+		}
 	} else {
 		color 255, 255, 255
 	}
@@ -50,7 +54,6 @@ randomize
 	goto *TitleScreen
 
 *InitParams
-	onclick 0
 	px = hw
 	py = hh
 	idx = 0
@@ -158,6 +161,8 @@ randomize
 	goto *MainGame
 
 *Result
+	stick key
+	
 	redraw 0
 	color 0, 0, 0
 	boxf 0
@@ -172,7 +177,9 @@ randomize
 	// Restart Button
 	if hw - 80 < mousex & mousex < hw + 80 & hh < mousey & mousey < hh + 50 {
 		color 200, 200, 255
-		onclick goto *InitParams
+		if key & 256 {
+			goto *InitParams
+		}
 	} else {
 		color 255, 255, 255
 	}
@@ -185,7 +192,9 @@ randomize
 	// Share Button
 	if hw - 80 < mousex & mousex < hw + 80 & hh + 80 < mousey & mousey < hh + 130 {
 		color 200, 200, 255
-		onclick gosub *ShareResult
+		if key & 256 {
+			gosub *ShareResult
+		}
 	} else {
 		color 255, 255, 255
 	}
